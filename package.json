@@ -1,0 +1,12 @@
+{
+  "name": "after-hours",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/sim.test.mjs && node tests/browser.test.mjs",
+    "update-sw": "node tools/update-sw.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

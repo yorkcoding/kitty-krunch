@@ -1,0 +1,274 @@
+{
+ "canvas": [
+  256,
+  256
+ ],
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "note": "All frames share one canvas. Do not trim or mirror cats.",
+ "cats": [
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "star": true,
+   "frames": {
+    "idle": "cats/ginger_idle.png",
+    "blink": "cats/ginger_blink.png",
+    "ear_twitch": "cats/ginger_ear_twitch.png",
+    "chomp_half": "cats/ginger_chomp_half.png",
+    "chomp_open": "cats/ginger_chomp_open.png",
+    "happy": "cats/ginger_happy.png",
+    "caught": "cats/ginger_caught.png"
+   }
+  },
+  {
+   "id": "dixie",
+   "name": "Dixie",
+   "star": false,
+   "frames": {
+    "idle": "cats/dixie_idle.png",
+    "blink": "cats/dixie_blink.png",
+    "ear_twitch": "cats/dixie_ear_twitch.png",
+    "chomp_half": "cats/dixie_chomp_half.png",
+    "chomp_open": "cats/dixie_chomp_open.png",
+    "happy": "cats/dixie_happy.png",
+    "caught": "cats/dixie_caught.png"
+   }
+  },
+  {
+   "id": "kitten",
+   "name": "Kitten",
+   "star": false,
+   "frames": {
+    "idle": "cats/kitten_idle.png",
+    "blink": "cats/kitten_blink.png",
+    "ear_twitch": "cats/kitten_ear_twitch.png",
+    "chomp_half": "cats/kitten_chomp_half.png",
+    "chomp_open": "cats/kitten_chomp_open.png",
+    "happy": "cats/kitten_happy.png",
+    "caught": "cats/kitten_caught.png"
+   }
+  },
+  {
+   "id": "orange",
+   "name": "Orange Kitty",
+   "star": false,
+   "frames": {
+    "idle": "cats/orange_idle.png",
+    "blink": "cats/orange_blink.png",
+    "ear_twitch": "cats/orange_ear_twitch.png",
+    "chomp_half": "cats/orange_chomp_half.png",
+    "chomp_open": "cats/orange_chomp_open.png",
+    "happy": "cats/orange_happy.png",
+    "caught": "cats/orange_caught.png"
+   }
+  },
+  {
+   "id": "hercules",
+   "name": "Hercules",
+   "star": false,
+   "frames": {
+    "idle": "cats/hercules_idle.png",
+    "blink": "cats/hercules_blink.png",
+    "ear_twitch": "cats/hercules_ear_twitch.png",
+    "chomp_half": "cats/hercules_chomp_half.png",
+    "chomp_open": "cats/hercules_chomp_open.png",
+    "happy": "cats/hercules_happy.png",
+    "caught": "cats/hercules_caught.png"
+   }
+  },
+  {
+   "id": "binx",
+   "name": "Binx",
+   "star": false,
+   "frames": {
+    "idle": "cats/binx_idle.png",
+    "blink": "cats/binx_blink.png",
+    "ear_twitch": "cats/binx_ear_twitch.png",
+    "chomp_half": "cats/binx_chomp_half.png",
+    "chomp_open": "cats/binx_chomp_open.png",
+    "happy": "cats/binx_happy.png",
+    "caught": "cats/binx_caught.png"
+   }
+  },
+  {
+   "id": "gizmo",
+   "name": "Gizmo",
+   "star": false,
+   "frames": {
+    "idle": "cats/gizmo_idle.png",
+    "blink": "cats/gizmo_blink.png",
+    "ear_twitch": "cats/gizmo_ear_twitch.png",
+    "chomp_half": "cats/gizmo_chomp_half.png",
+    "chomp_open": "cats/gizmo_chomp_open.png",
+    "happy": "cats/gizmo_happy.png",
+    "caught": "cats/gizmo_caught.png"
+   }
+  }
+ ],
+ "cat_animations": {
+  "idle": [
+   [
+    "idle",
+    2600
+   ],
+   [
+    "blink",
+    130
+   ],
+   [
+    "idle",
+    1900
+   ],
+   [
+    "ear_twitch",
+    110
+   ],
+   [
+    "idle",
+    90
+   ],
+   [
+    "ear_twitch",
+    110
+   ]
+  ],
+  "eat": [
+   [
+    "idle",
+    70
+   ],
+   [
+    "chomp_half",
+    60
+   ],
+   [
+    "chomp_open",
+    90
+   ],
+   [
+    "chomp_half",
+    60
+   ]
+  ],
+  "selected": [
+   [
+    "chomp_open",
+    160
+   ],
+   [
+    "chomp_half",
+    90
+   ],
+   [
+    "happy",
+    900
+   ]
+  ],
+  "caught": [
+   [
+    "caught",
+    900
+   ]
+  ],
+  "win": [
+   [
+    "happy",
+    1500
+   ]
+  ]
+ },
+ "chasers": [
+  {
+   "id": "raccoon",
+   "name": "Raccoon",
+   "frames": {
+    "a": "chasers/raccoon_a.png",
+    "b": "chasers/raccoon_b.png",
+    "blink": "chasers/raccoon_blink.png",
+    "scared": "chasers/raccoon_scared.png"
+   }
+  },
+  {
+   "id": "opossum",
+   "name": "Opossum",
+   "frames": {
+    "a": "chasers/opossum_a.png",
+    "b": "chasers/opossum_b.png",
+    "blink": "chasers/opossum_blink.png",
+    "scared": "chasers/opossum_scared.png"
+   }
+  },
+  {
+   "id": "skunk",
+   "name": "Skunk",
+   "frames": {
+    "a": "chasers/skunk_a.png",
+    "b": "chasers/skunk_b.png",
+    "blink": "chasers/skunk_blink.png",
+    "scared": "chasers/skunk_scared.png"
+   }
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "frames": {
+    "a": "chasers/snake_a.png",
+    "b": "chasers/snake_b.png",
+    "blink": "chasers/snake_blink.png",
+    "scared": "chasers/snake_scared.png"
+   }
+  }
+ ],
+ "chaser_animations": {
+  "move": [
+   [
+    "a",
+    260
+   ],
+   [
+    "b",
+    220
+   ]
+  ],
+  "blink": [
+   [
+    "blink",
+    120
+   ]
+  ],
+  "scared": [
+   [
+    "scared",
+    250
+   ]
+  ],
+  "scared_ending": [
+   [
+    "scared",
+    180
+   ],
+   [
+    "a",
+    180
+   ]
+  ]
+ },
+ "items": {
+  "kibble": [
+   "items/kibble.png"
+  ],
+  "fish": [
+   "items/fish_a.png",
+   "items/fish_b.png"
+  ],
+  "fish_frame_ms": 220
+ },
+ "icons": [
+  "icons/apple-touch-icon.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png"
+ ]
+}
