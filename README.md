@@ -1,4 +1,4 @@
-# After Hours
+# Kitty Krunch
 
 An original maze-chase game for iPad. Pick one of seven cats, explore an auction house after closing, and eat all the kibble while a raccoon, a snake, a skunk and an opossum wander the aisles.
 
