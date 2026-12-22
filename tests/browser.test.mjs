@@ -29,7 +29,7 @@ async function open({ engine = browser, ...options } = {}) {
   return { ctx, page };
 }
 const ready = page => page.waitForSelector('#title:not([hidden])', { timeout: 60000 });
-const state = page => page.evaluate(() => ({ screen: afterHours.screen, state: afterHours.game?.state, lives: afterHours.game?.lives, score: afterHours.game?.score, level: afterHours.game?.level }));
+const state = page => page.evaluate(() => ({ screen: kittyKrunch.screen, state: kittyKrunch.game?.state, lives: kittyKrunch.game?.lives, score: kittyKrunch.game?.score, level: kittyKrunch.game?.level }));
 const start = async page => { await page.tap('#to-choose'); await page.tap('#play'); await page.waitForTimeout(500); };
 // A finger drag, as touch pointer events.
 const swipe = (page, dx, dy) => page.evaluate(([dx, dy]) => {
@@ -120,7 +120,7 @@ await test('cat frames share one canvas and do not jump', async () => {
 await test('every cat in the maze, every animal mood', async () => {
   const { ctx, page } = await open({ serviceWorkers: 'block' });
   for (const cat of CATS) {
-    await page.evaluate(c => { afterHours.store.lastCat = c; }, cat);
+    await page.evaluate(c => { kittyKrunch.store.lastCat = c; }, cat);
     await page.tap('#to-choose'); await page.tap('#play'); await page.waitForTimeout(450);
     await swipe(page, -90, 0); await page.waitForTimeout(700);
     assert.equal((await state(page)).state, 'play');
@@ -129,11 +129,11 @@ await test('every cat in the maze, every animal mood', async () => {
   }
   // Scared, returning home, playing dead, scent cloud, caught, cleared.
   const pose = (name, f, wait = 150) => page.evaluate(f).then(() => page.waitForTimeout(wait)).then(() => page.screenshot({ path: `${out}mood-${name}.png` }));
-  await page.evaluate(() => { const g = afterHours.game, m = g.maze; [16, 24, 106, 112].forEach((at, i) => Object.assign(g.chasers[i], { mode: 'out', at, dir: -1, t: 0, wait: 0 })); });
-  await pose('scared', () => { const g = afterHours.game; g.scaredLeft = 6; g.chasers.forEach((c, i) => { c.scared = i !== 1; }); g.chasers[1].mode = 'home'; });
-  await pose('dead', () => { const g = afterHours.game; g.scaredLeft = 0; g.chasers.forEach(c => { c.scared = false; }); g.chasers[3].dead = 1.6; g.clouds.push({ at: g.chasers[2].at, life: 3, max: 4 }, { at: g.cat.at, life: 3, max: 4 }); });
-  await pose('caught', () => { const g = afterHours.game; g.setState('caught'); }, 400);
-  await pose('clear', () => { const g = afterHours.game; g.setState('clear'); g.emit('clear'); }, 300);
+  await page.evaluate(() => { const g = kittyKrunch.game, m = g.maze; [16, 24, 106, 112].forEach((at, i) => Object.assign(g.chasers[i], { mode: 'out', at, dir: -1, t: 0, wait: 0 })); });
+  await pose('scared', () => { const g = kittyKrunch.game; g.scaredLeft = 6; g.chasers.forEach((c, i) => { c.scared = i !== 1; }); g.chasers[1].mode = 'home'; });
+  await pose('dead', () => { const g = kittyKrunch.game; g.scaredLeft = 0; g.chasers.forEach(c => { c.scared = false; }); g.chasers[3].dead = 1.6; g.clouds.push({ at: g.chasers[2].at, life: 3, max: 4 }, { at: g.cat.at, life: 3, max: 4 }); });
+  await pose('caught', () => { const g = kittyKrunch.game; g.setState('caught'); }, 400);
+  await pose('clear', () => { const g = kittyKrunch.game; g.setState('clear'); g.emit('clear'); }, 300);
   await ctx.close();
 });
 
@@ -141,10 +141,10 @@ await test('swiping, buffered turns, keyboard and arrows', async () => {
   const { ctx, page } = await open({ serviceWorkers: 'block' });
   for (const viewport of [PORTRAIT, LANDSCAPE]) {
     await page.setViewportSize(viewport); await page.waitForTimeout(200);
-    await page.evaluate(() => { if (afterHours.screen === 'pause') document.getElementById('quit').click(); if (afterHours.screen === 'over') document.querySelector('#over [data-go=title]').click(); });
+    await page.evaluate(() => { if (kittyKrunch.screen === 'pause') document.getElementById('quit').click(); if (kittyKrunch.screen === 'over') document.querySelector('#over [data-go=title]').click(); });
     await start(page);
-    const where = () => page.evaluate(() => { const r = afterHours.renderer; return r.px(...afterHours.game.pos(afterHours.game.cat)).map(v => v / r.u); });
-    const room = await page.evaluate(() => { const g = afterHours.game, m = g.maze; return m.exits(m.start).map(d => afterHours.renderer.turn(d)); });
+    const where = () => page.evaluate(() => { const r = kittyKrunch.renderer; return r.px(...kittyKrunch.game.pos(kittyKrunch.game.cat)).map(v => v / r.u); });
+    const room = await page.evaluate(() => { const g = kittyKrunch.game, m = g.maze; return m.exits(m.start).map(d => kittyKrunch.renderer.turn(d)); });
     const dirs = [[0, -90], [90, 0], [0, 90], [-90, 0]];
     for (const d of [room[0], (room[0] + 2) % 4]) {
       const a = await where();
@@ -157,7 +157,7 @@ await test('swiping, buffered turns, keyboard and arrows', async () => {
   }
   // A turn asked for early is remembered until it is possible.
   const turned = await page.evaluate(() => {
-    const g = afterHours.game, m = g.maze; g.placeAll(); while (g.stateTime < 0.4) g.step();
+    const g = kittyKrunch.game, m = g.maze; g.placeAll(); while (g.stateTime < 0.4) g.step();
     const first = m.exits(m.start)[0]; g.steer(first); g.step(); g.step();
     let i = m.next(m.start, first), side;
     while (!(side = m.exits(i).find(d => d % 2 !== first % 2)) && side !== 0) i = m.next(i, first);
@@ -173,17 +173,17 @@ await test('swiping, buffered turns, keyboard and arrows', async () => {
   for (const viewport of [LANDSCAPE, PORTRAIT]) {
     await page.setViewportSize(viewport); await page.waitForTimeout(100);
     if ((await state(page)).screen === 'pause') { await page.tap('#resume'); await page.waitForTimeout(1100); }
-    const ok = await page.evaluate(() => { const r = afterHours.renderer, d = devicePixelRatio, p = document.getElementById('pad').getBoundingClientRect(), W = (r.flip ? r.maze.h : r.maze.w) * r.u / d, H = (r.flip ? r.maze.w : r.maze.h) * r.u / d; return p.right <= innerWidth && p.bottom <= innerHeight && (p.left >= r.x0 / d + W - 15 || p.top >= r.y0 / d + H - 15); });
+    const ok = await page.evaluate(() => { const r = kittyKrunch.renderer, d = devicePixelRatio, p = document.getElementById('pad').getBoundingClientRect(), W = (r.flip ? r.maze.h : r.maze.w) * r.u / d, H = (r.flip ? r.maze.w : r.maze.h) * r.u / d; return p.right <= innerWidth && p.bottom <= innerHeight && (p.left >= r.x0 / d + W - 15 || p.top >= r.y0 / d + H - 15); });
     assert(ok, 'arrows overlap the room');
     await page.screenshot({ path: `${out}arrows-${viewport.width}.png` });
   }
-  await page.evaluate(() => { const g = afterHours.game; g.placeAll(); });
+  await page.evaluate(() => { const g = kittyKrunch.game; g.placeAll(); });
   await page.waitForTimeout(450);
-  const d = await page.evaluate(() => afterHours.renderer.turn(afterHours.game.maze.exits(afterHours.game.maze.start)[0]));
+  const d = await page.evaluate(() => kittyKrunch.renderer.turn(kittyKrunch.game.maze.exits(kittyKrunch.game.maze.start)[0]));
   await page.tap(`#pad [data-dir="${d}"]`); await page.waitForTimeout(100);
   assert.equal((await state(page)).state, 'play', 'arrow button starts the cat');
   await page.keyboard.press(['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'][(d + 2) % 4]); await page.waitForTimeout(60);
-  assert.equal(await page.evaluate(() => afterHours.renderer.turn(afterHours.game.cat.want)), (d + 2) % 4, 'keyboard');
+  assert.equal(await page.evaluate(() => kittyKrunch.renderer.turn(kittyKrunch.game.cat.want)), (d + 2) % 4, 'keyboard');
   await ctx.close();
 });
 
@@ -191,10 +191,10 @@ await test('pause button, hidden app and rotation', async () => {
   const { ctx, page } = await open({ serviceWorkers: 'block' });
   await start(page); await swipe(page, 90, 0); await page.waitForTimeout(300);
   await page.tap('#pause-btn');
-  const t = await page.evaluate(() => afterHours.game.time); await page.waitForTimeout(400);
-  assert.equal(await page.evaluate(() => afterHours.game.time), t, 'time stands still while paused');
+  const t = await page.evaluate(() => kittyKrunch.game.time); await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(() => kittyKrunch.game.time), t, 'time stands still while paused');
   await page.tap('#resume'); assert.equal((await state(page)).screen, 'game'); await page.waitForTimeout(1200);
-  assert((await page.evaluate(() => afterHours.game.time)) > t);
+  assert((await page.evaluate(() => kittyKrunch.game.time)) > t);
   await page.setViewportSize(LANDSCAPE); await page.waitForTimeout(200);
   assert.equal((await state(page)).screen, 'pause', 'rotation pauses');
   await page.screenshot({ path: `${out}rotated.png` });
@@ -210,12 +210,12 @@ await test('losing all lives, saved scores, changing cats', async () => {
   for (let life = 3; life > 0; life--) {
     assert.equal((await state(page)).lives, life);
     await page.waitForTimeout(400);
-    const d = await page.evaluate(() => afterHours.renderer.turn(afterHours.game.maze.exits(afterHours.game.maze.start)[0]));
+    const d = await page.evaluate(() => kittyKrunch.renderer.turn(kittyKrunch.game.maze.exits(kittyKrunch.game.maze.start)[0]));
     await swipe(page, ...[[0, -90], [90, 0], [0, 90], [-90, 0]][d]);
     await page.waitForTimeout(300);
-    await page.evaluate(() => { const g = afterHours.game; Object.assign(g.chasers[0], { mode: 'out', at: g.cat.at, dir: -1, t: 0 }); });
-    await page.waitForFunction(() => afterHours.game.state === 'caught');
-    await page.waitForFunction(() => afterHours.game.state !== 'caught');
+    await page.evaluate(() => { const g = kittyKrunch.game; Object.assign(g.chasers[0], { mode: 'out', at: g.cat.at, dir: -1, t: 0 }); });
+    await page.waitForFunction(() => kittyKrunch.game.state === 'caught');
+    await page.waitForFunction(() => kittyKrunch.game.state !== 'caught');
   }
   assert.equal((await state(page)).screen, 'over');
   const { score } = await state(page);
@@ -227,7 +227,7 @@ await test('losing all lives, saved scores, changing cats', async () => {
   assert.equal((await state(page)).screen, 'choose');
   assert.equal(await page.textContent('#picked-best'), `Best ${score}`);
   await page.tap('[data-cat=dixie]'); await page.tap('#play');
-  assert.equal(await page.evaluate(() => afterHours.renderer.catId), 'dixie');
+  assert.equal(await page.evaluate(() => kittyKrunch.renderer.catId), 'dixie');
   await page.reload(); await ready(page); await page.tap('#to-choose');
   assert.equal(await page.textContent('#picked-name'), 'Dixie');
   assert.match(await page.textContent('[data-cat=binx]'), new RegExp(`Best ${score}`));
@@ -237,12 +237,12 @@ await test('losing all lives, saved scores, changing cats', async () => {
 await test('extra life, antiques and Collection', async () => {
   const { ctx, page } = await open({ serviceWorkers: 'block' });
   await start(page); await swipe(page, 90, 0);
-  for (let i = 0; i < 5; i++) await page.evaluate(() => { const g = afterHours.game; g.antique = null; g.showAntique(); g.antique.at = g.cat.at; g.cat.t = 0; g.eat(); afterHours.fast(0.02); });
+  for (let i = 0; i < 5; i++) await page.evaluate(() => { const g = kittyKrunch.game; g.antique = null; g.showAntique(); g.antique.at = g.cat.at; g.cat.t = 0; g.eat(); kittyKrunch.fast(0.02); });
   await page.waitForTimeout(150); await page.screenshot({ path: `${out}antique.png` });
-  assert.equal(await page.evaluate(() => afterHours.store.collection.length), 5);
-  await page.evaluate(() => { const g = afterHours.game; g.addScore(10000 - g.score); });
+  assert.equal(await page.evaluate(() => kittyKrunch.store.collection.length), 5);
+  await page.evaluate(() => { const g = kittyKrunch.game; g.addScore(10000 - g.score); });
   assert.equal((await state(page)).lives, 4);
-  await page.evaluate(() => afterHours.game.addScore(20000));
+  await page.evaluate(() => kittyKrunch.game.addScore(20000));
   assert.equal((await state(page)).lives, 4, 'only one extra life');
   await page.tap('#pause-btn'); await page.tap('#quit'); await page.tap('#over [data-go=title]'); await page.tap('[data-go=collection]');
   assert.equal(await page.textContent('#found-count'), '5 of 5');
@@ -266,13 +266,13 @@ await test('sound starts on a tap and has separate switches', async () => {
     console.log('    this WebKit build has no Web Audio, using ' + engine.browserType().name());
   }
   const { ctx, page } = await open({ engine, serviceWorkers: 'block' });
-  assert.equal(await page.evaluate(() => afterHours.sound.ctx), null, 'silent before a tap');
+  assert.equal(await page.evaluate(() => kittyKrunch.sound.ctx), null, 'silent before a tap');
   await page.tap('[data-go=settings]'); await page.waitForTimeout(700);
-  assert.equal(await page.evaluate(() => afterHours.sound.ctx.state), 'running');
-  const gain = () => page.evaluate(() => afterHours.sound.tune.gain.value);
+  assert.equal(await page.evaluate(() => kittyKrunch.sound.ctx.state), 'running');
+  const gain = () => page.evaluate(() => kittyKrunch.sound.tune.gain.value);
   await page.waitForTimeout(900); assert(await gain() > 0.1);
   const level = await page.evaluate(async () => {
-    const s = afterHours.sound, a = s.ctx.createAnalyser(), d = new Float32Array(a.fftSize = 2048);
+    const s = kittyKrunch.sound, a = s.ctx.createAnalyser(), d = new Float32Array(a.fftSize = 2048);
     s.tune.connect(a); s.fx.connect(a);
     let peak = 0;
     for (let i = 0; i < 120; i++) { await new Promise(r => setTimeout(r, 25)); if (i % 20 === 5) s.play('fish'); a.getFloatTimeDomainData(d); for (const v of d) peak = Math.max(peak, Math.abs(v)); }
@@ -281,22 +281,22 @@ await test('sound starts on a tap and has separate switches', async () => {
   console.log('    loudest moment: ' + level.toFixed(2));
   assert(level > 0.02 && level < 1, 'silent or clipping');
   await page.tap('#set-music'); await page.waitForTimeout(1500); assert(await gain() < 0.01, 'music off');
-  assert.equal(await page.evaluate(() => afterHours.sound.sound), true, 'effects still on');
-  await page.tap('#set-sound'); assert.equal(await page.evaluate(() => afterHours.sound.sound), false);
+  assert.equal(await page.evaluate(() => kittyKrunch.sound.sound), true, 'effects still on');
+  await page.tap('#set-sound'); assert.equal(await page.evaluate(() => kittyKrunch.sound.sound), false);
   await page.tap('#set-music'); await page.waitForTimeout(1500); assert(await gain() > 0.1, 'music back on');
   // Every sound can be made without an error.
-  await page.evaluate(() => { const s = afterHours.sound; s.setSound(true); for (const n of ['kibble', 'fish', 'bump', 'antique', 'antiqueShown', 'caught', 'clear', 'extraLife', 'over', 'scent', 'cloud', 'spotted', 'playDead', 'tap', 'chomp']) s.play(n); for (let b = 0; b < 32; b++) s.playBar(b, s.ctx.currentTime + b * 0.01); });
+  await page.evaluate(() => { const s = kittyKrunch.sound; s.setSound(true); for (const n of ['kibble', 'fish', 'bump', 'antique', 'antiqueShown', 'caught', 'clear', 'extraLife', 'over', 'scent', 'cloud', 'spotted', 'playDead', 'tap', 'chomp']) s.play(n); for (let b = 0; b < 32; b++) s.playBar(b, s.ctx.currentTime + b * 0.01); });
   await page.reload(); await ready(page);
-  assert.deepEqual(await page.evaluate(() => afterHours.store.settings.sound), false, 'switch is remembered');
+  assert.deepEqual(await page.evaluate(() => kittyKrunch.store.settings.sound), false, 'switch is remembered');
   await ctx.close();
   if (engine !== browser) await engine.close();
 });
 
 await test('reduced motion', async () => {
   const { ctx, page } = await open({ serviceWorkers: 'block', reducedMotion: 'reduce' });
-  assert.equal(await page.evaluate(() => afterHours.renderer.still.matches), true);
+  assert.equal(await page.evaluate(() => kittyKrunch.renderer.still.matches), true);
   await start(page); await swipe(page, 90, 0); await page.waitForTimeout(600);
-  assert.equal(await page.evaluate(() => afterHours.renderer.particles.length), 0);
+  assert.equal(await page.evaluate(() => kittyKrunch.renderer.particles.length), 0);
   await ctx.close();
 });
 
@@ -307,7 +307,7 @@ await test('offline play and automatic updates', async () => {
   // Publish a "new version": it should download, then take over on the title screen.
   rewrite['sw.js'] = s => s.replace(/VERSION = '(.*?)'/, "VERSION = 'newer'");
   await page.reload(); await ready(page);
-  await page.waitForFunction(async () => (await caches.keys()).join() === 'after-hours-newer', null, { timeout: 60000 });
+  await page.waitForFunction(async () => (await caches.keys()).join() === 'kitty-krunch-newer', null, { timeout: 60000 });
   await page.waitForTimeout(800); await ready(page);
   // Now with no server at all.
   await new Promise(ok => { server.closeAllConnections(); server.close(ok); });
@@ -323,20 +323,20 @@ await test('automated player: five rooms on each difficulty', async () => {
   for (const difficulty of ['relaxed', 'normal', 'hard']) {
     const { ctx, page } = await open({ viewport: difficulty === 'normal' ? LANDSCAPE : PORTRAIT, serviceWorkers: 'block' });
     await page.addScriptTag({ content: botSource });
-    await page.evaluate(d => { afterHours.store.settings.difficulty = d; }, difficulty);
+    await page.evaluate(d => { kittyKrunch.store.settings.difficulty = d; }, difficulty);
     await start(page);
     const result = await page.evaluate(async () => {
-      const g = afterHours.game; g.lives = 99; g.extraLifeGiven = true;
+      const g = kittyKrunch.game; g.lives = 99; g.extraLifeGiven = true;
       const bot = new Bot(g); let caught = 0, was = '';
-      afterHours.beforeTick = game => { bot.tick(1 / 120); if (game.state === 'caught' && was !== 'caught') caught++; was = game.state; };
+      kittyKrunch.beforeTick = game => { bot.tick(1 / 120); if (game.state === 'caught' && was !== 'caught') caught++; was = game.state; };
       const slow = [];
       while (g.level < 5 && g.time < 3000) {
-        afterHours.fast(0.5);
+        kittyKrunch.fast(0.5);
         const t = performance.now();
         await new Promise(requestAnimationFrame);
         slow.push(performance.now() - t);
       }
-      afterHours.beforeTick = null;
+      kittyKrunch.beforeTick = null;
       slow.sort((a, b) => a - b);
       return { level: g.level, seconds: Math.round(g.time), caught, score: g.score, frame: Math.round(slow[slow.length >> 1]) };
     });

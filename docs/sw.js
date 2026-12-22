@@ -1,7 +1,7 @@
 // Keeps the whole game on the device. Each version is downloaded complete before it is used, so files never mix.
 // The block below is written by tools/update-sw.mjs; run it after any change in /docs so players get the update.
 /* generated */
-const VERSION = '9ed002379bd0';
+const VERSION = '15e25c1fcdb8';
 const FILES = [
   './',
   'assets/antiques/music_box.png',
@@ -144,7 +144,7 @@ const FILES = [
 ];
 /* end generated */
 
-const PREFIX = 'after-hours-';
+const PREFIX = 'kitty-krunch-';
 const CACHE = PREFIX + VERSION;
 
 self.addEventListener('install', event => {

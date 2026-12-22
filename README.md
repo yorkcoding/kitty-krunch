@@ -32,4 +32,4 @@ npx playwright install webkit
 npm test
 ```
 
-`node tests/server.mjs` serves the game locally at `http://localhost:8080/after-hours/`.
+`node tests/server.mjs` serves the game locally at `http://localhost:8080/kitty-krunch/`.

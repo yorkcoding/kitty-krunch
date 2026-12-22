@@ -18,7 +18,7 @@ for (const [name, viewport] of [['portrait', { width: 820, height: 1180 }], ['la
   await page.waitForTimeout(500);
   await shot('title');
   for (const s of ['help', 'settings']) { await page.tap(`[data-go=${s}]`); await page.waitForTimeout(150); await shot(s); await page.tap(`#${s} .round`); }
-  await page.evaluate(() => { afterHours.store.collection = ['teapot', 'oil_lamp', 'vase']; afterHours.store.best = { ginger: 12840, binx: 3310 }; });
+  await page.evaluate(() => { kittyKrunch.store.collection = ['teapot', 'oil_lamp', 'vase']; kittyKrunch.store.best = { ginger: 12840, binx: 3310 }; });
   await page.tap('[data-go=collection]'); await page.waitForTimeout(200); await shot('collection'); await page.tap('#collection .round');
   await page.tap('#to-choose'); await page.waitForTimeout(500); await shot('choose');
   for (const c of ['dixie', 'kitten', 'orange', 'hercules', 'binx', 'gizmo', 'ginger']) {
@@ -27,7 +27,7 @@ for (const [name, viewport] of [['portrait', { width: 820, height: 1180 }], ['la
   await page.tap('#play'); await page.waitForTimeout(600); await shot('ready');
   for (let room = 0; room < 5; room++) {
     await page.evaluate(room => {
-      const g = afterHours.game; g.loadLevel(room); g.emit('level'); afterHours.fast(0.01); g.time = 0;
+      const g = kittyKrunch.game; g.loadLevel(room); g.emit('level'); kittyKrunch.fast(0.01); g.time = 0;
       while (g.state !== 'play') { g.step(); g.steer(g.maze.exits(g.maze.start)[0]); }
       document.getElementById('banner').hidden = true;
       let n = 0; g.lives = 50;

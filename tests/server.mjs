@@ -1,4 +1,4 @@
-// Serves /docs at /after-hours/, the way GitHub Pages does. Run directly to play locally.
+// Serves /docs at /kitty-krunch/, the way GitHub Pages does. Run directly to play locally.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 
 export function serve(port = 0, rewrite = {}) {
   const server = http.createServer((req, res) => {
     const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    let file = url.replace(/^\/after-hours\//, '');
+    let file = url.replace(/^\/kitty-krunch\//, '');
     if (file === url) { res.writeHead(404).end(); return; }
     if (file === '' || file.endsWith('/')) file += 'index.html';
     const full = path.join(docs, file);
@@ -17,6 +17,6 @@ export function serve(port = 0, rewrite = {}) {
     const body = rewrite[file] ? rewrite[file](fs.readFileSync(full, 'utf8')) : fs.readFileSync(full);
     res.writeHead(200, { 'content-type': TYPES[file.split('.').pop()] || 'application/octet-stream', 'cache-control': 'max-age=0' }).end(body);
   });
-  return new Promise(ok => server.listen(port, () => ok({ server, url: `http://localhost:${server.address().port}/after-hours/` })));
+  return new Promise(ok => server.listen(port, () => ok({ server, url: `http://localhost:${server.address().port}/kitty-krunch/` })));
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) serve(8080).then(s => console.log('Playing at ' + s.url));

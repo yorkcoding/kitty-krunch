@@ -1,5 +1,5 @@
 // Scores, settings, last cat and Collection, kept on this device only.
-const KEY = 'after-hours.v1';
+const KEY = 'kitty-krunch.v1';
 const fresh = () => ({ best: {}, lastCat: 'ginger', collection: [], settings: { music: true, sound: true, arrows: false, difficulty: 'relaxed' } });
 
 function read() {

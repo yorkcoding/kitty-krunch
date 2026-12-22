@@ -374,7 +374,7 @@ start();
 
 // Hooks for the automated tests only (open the page with #test).
 if (location.hash === '#test') {
-  window.afterHours = {
+  window.kittyKrunch = {
     store, sound,
     get game() { return game; }, get screen() { return screen; }, get renderer() { return renderer; },
     set beforeTick(f) { beforeTick = f; },
